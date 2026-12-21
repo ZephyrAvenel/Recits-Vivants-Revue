@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="fr" data-theme="VM">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Boussole qualitative des sept libertés — Récits Vivants, Écologie du pouvoir. Application autonome, sans score ni transmission.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>La boussole essentielle — Récits Vivants</title>
+<style>
+:root{
+  --bg:#f4f0e6;--surface:#fffdf7;--surface2:#e9e3d6;--ink:#172536;--muted:#43515a;--line:#797d79;
+  --subtle:#c9c0ad;--accent:#6f5e36;--accent2:#476780;--sage:#426b51;--copper:#87544c;
+  --violet:#665982;--turq:#38696d;--focus:#315b8e;--selected:#eee8da;
+  --hero:#172536;--heroInk:#f4f0e6;--heroMuted:#c9d1d6;--heroAccent:#b6a784;
+  --shadow:0 12px 30px #1725360d;--radius:18px;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Open Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+:root[data-theme="VN"]{
+  --bg:#172536;--surface:#213448;--surface2:#293c50;--ink:#f4f0e6;--muted:#d9d8d2;--line:#819db5;
+  --subtle:#526a80;--accent:#b6a784;--accent2:#819db5;--sage:#83a58d;--copper:#b58b83;
+  --violet:#9a91b5;--turq:#6f9fa2;--focus:#b4d2ff;--selected:#34465a;
+  --hero:#213448;--heroInk:#f4f0e6;--heroMuted:#d9d8d2;--heroAccent:#b6a784;
+  --shadow:0 9px 22px #00000022;color-scheme:dark;
+}
+:root[data-theme="VB"]{
+  --bg:#fff;--surface:#fff;--surface2:#f2f2f2;--ink:#111;--muted:#333;--line:#555;
+  --subtle:#aaa;--accent:#222;--accent2:#222;--sage:#222;--copper:#222;--violet:#222;--turq:#222;
+  --focus:#111;--selected:#e8e8e8;--hero:#111;--heroInk:#fff;--heroMuted:#e5e5e5;--heroAccent:#fff;
+  --shadow:none;color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:3px solid var(--focus);outline-offset:3px
+}
+.skip{position:absolute;left:1rem;top:-100px;z-index:20;padding:.75rem 1rem;background:var(--surface);color:var(--ink);border:2px solid var(--focus);border-radius:8px}
+.skip:focus{top:1rem}
+.wrap{width:min(1110px,100% - 48px);margin-inline:auto}
+.topbar{background:var(--hero);color:var(--heroInk);border-bottom:1px solid #ffffff25}
+.topline{min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0}
+.brand{font-size:.76rem;letter-spacing:.11em;font-weight:700;line-height:1.4}
+.theme{display:flex;align-items:center;gap:8px;font-size:.81rem}
+.theme select{border:1px solid #aeb8bf;background:var(--hero);color:var(--heroInk);border-radius:8px;padding:8px 26px 8px 10px;min-height:44px}
+.theme select:focus-visible{outline-color:#f4f0e6}
+.hero{background:var(--hero);color:var(--heroInk);padding:48px 0 42px;overflow:hidden}
+.hero-inner{display:grid;grid-template-columns:1fr 240px;align-items:center;gap:32px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.13}
+h1{font-size:clamp(2.5rem,5.3vw,4.5rem);letter-spacing:-.02em;max-width:760px}
+.hero .lead{max-width:655px;font-size:clamp(1rem,2vw,1.14rem);color:var(--heroMuted);margin-top:16px}
+.hero nav{display:flex;gap:10px 24px;flex-wrap:wrap;margin-top:24px}
+.hero nav a{font-size:.88rem;color:var(--heroInk);text-decoration:none;border-bottom:1px solid var(--heroAccent);padding:3px 0}
+.hero nav a:focus-visible{outline-color:#f4f0e6}
+.emblem{width:218px;height:218px;justify-self:end}
+.emblem circle{fill:none;stroke:var(--heroAccent);stroke-width:1.1}
+.emblem .orb{fill:var(--heroAccent);stroke:none}
+main{padding:32px 0 56px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:16px}
+h2{font-size:clamp(1.75rem,4vw,2.4rem)}
+.section-head p{max-width:670px;color:var(--muted);font-size:.91rem;margin-top:7px}
+.panel{background:var(--surface);border:1px solid var(--subtle);box-shadow:var(--shadow);border-radius:var(--radius);padding:24px}
+.mediation{margin-bottom:34px;padding:2px 0 0 18px;border-left:3px solid var(--accent)}
+.mediation h2{font-size:clamp(1.7rem,3.8vw,2.25rem);margin-bottom:12px}
+.mediation p{color:var(--muted);max-width:780px;font-size:.96rem;margin-top:8px}
+.context{margin-bottom:38px}
+.context-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,210px);gap:14px 18px}
+.span{grid-column:1/-1}
+.field{min-width:0}
+.field label{display:block;font-weight:650;font-size:.9rem;margin-bottom:6px}
+.optional{font-weight:400;color:var(--muted)}
+.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:11px 12px;min-height:46px;color:var(--ink)}
+.field textarea{resize:vertical;min-height:86px}
+.field input::placeholder,.field textarea::placeholder{color:var(--muted);opacity:.85}
+.privacy{display:flex;align-items:flex-start;gap:9px;margin-top:14px;color:var(--muted);font-size:.84rem;line-height:1.45}
+.privacy svg{flex:none;width:17px;height:17px;margin-top:2px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 24px;list-style:none;padding:0;margin:0 0 22px}
+.legend li{display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--muted)}
+.state-symbol{display:inline-flex;align-items:center;justify-content:center;flex:none;width:1.35rem;height:1.35rem;font-family:Arial,sans-serif;font-weight:700;font-size:1.27rem;line-height:1;color:var(--stateColor,var(--muted))}
+[data-state="non-examine"]{--stateColor:var(--muted)}
+[data-state="entrave"]{--stateColor:var(--copper)}
+[data-state="contraste"]{--stateColor:var(--accent)}
+[data-state="preserve"]{--stateColor:var(--sage)}
+.state-help{margin-bottom:22px;border-left:3px solid var(--accent);padding:2px 0 2px 13px;color:var(--muted);font-size:.89rem}
+.state-help summary{cursor:pointer;color:var(--ink);font-weight:650}
+.state-help dl{display:grid;grid-template-columns:minmax(105px,155px) 1fr;gap:6px 12px;margin:12px 0 2px}
+.state-help dt{font-weight:650;color:var(--ink)}
+.state-help dd{margin:0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.liberty{background:var(--surface);border:1px solid var(--subtle);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);min-width:0}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.glyph-box{width:52px;height:52px;border:1px solid var(--subtle);border-radius:13px;background:var(--bg);display:grid;place-items:center;flex:none;color:var(--freedom)}
+.glyph-box svg{width:35px;height:35px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.card-title{min-width:0;flex:1}
+.liberty h3{font-size:1.14rem;font-weight:700;line-height:1.25;color:var(--ink)}
+.symbol-name{font-family:var(--serif);font-size:1.02rem;color:var(--muted);line-height:1.2;margin-top:2px}
+.prompt{color:var(--muted);font-size:.9rem;min-height:48px;margin:0 0 12px}
+fieldset{border:0;min-width:0;padding:0;margin:0}
+fieldset legend{font-size:.82rem;font-weight:650;color:var(--ink);margin-bottom:7px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.choice{position:relative;display:block;cursor:pointer}
+.choice input{position:absolute;left:12px;top:50%;width:18px;height:18px;opacity:0;margin:0}
+.choice span.control{display:flex;align-items:center;gap:7px;min-height:48px;border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:var(--surface);font-size:.87rem;font-weight:550;line-height:1.25;position:relative}
+.choice input:checked + .control{background:var(--selected);border:2px solid var(--stateColor);padding:8px 9px;font-weight:700}
+.choice input:checked + .control::after{content:"";position:absolute;top:5px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--stateColor)}
+.choice input:focus-visible + .control{outline:3px solid var(--focus);outline-offset:3px}
+.choice:hover .control{background:var(--surface2)}
+.notes{margin-top:15px;border-top:1px solid var(--subtle);padding-top:12px}
+.notes summary{font-size:.87rem;font-weight:600;cursor:pointer;min-height:32px;list-style-position:outside;margin-left:13px}
+.notes .field{margin:9px 0 0}
+.notes textarea{min-height:70px;font-size:.9rem}
+.summary-section{margin-top:42px}
+.summary-meta{padding:0 0 15px;border-bottom:1px solid var(--subtle);margin-bottom:15px}
+.summary-meta dt,.summary-entry dt{font-size:.78rem;color:var(--muted);font-weight:650}
+.summary-meta dd,.summary-entry dd{margin:2px 0 9px;white-space:pre-wrap;overflow-wrap:anywhere}
+.summary-meta dl,.summary-entry dl{margin:0}
+.summary-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.summary-entry{padding:13px 15px;border:1px solid var(--subtle);border-radius:11px;background:var(--bg);min-width:0}
+.summary-entry h3{font-size:.96rem;font-weight:700;margin-bottom:7px}
+.summary-entry h3 a{text-decoration:none}.summary-entry h3 a:hover{text-decoration:underline}
+.summary-state{display:flex;align-items:center;gap:6px;font-size:.86rem;font-weight:650}
+.summary-entry dl{margin-top:9px;font-size:.86rem}
+.summary-entry dd:last-child{margin-bottom:0}
+.summary-note{margin-top:15px;color:var(--muted);font-size:.83rem}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:18px}
+button{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 15px;min-height:44px;border-radius:9px;font-size:.88rem;font-weight:650}
+button:hover{background:var(--surface2)}
+button.primary{background:var(--hero);color:var(--heroInk);border-color:var(--hero)}
+button.primary:hover{box-shadow:inset 0 0 0 2px var(--heroAccent)}
+button.danger{border-color:var(--copper);color:var(--ink);background:var(--surface)}
+.status{color:var(--muted);font-size:.86rem;margin-top:12px;min-height:1.5em}
+.action-help{color:var(--muted);font-size:.83rem;margin-top:10px}
+.about{margin-top:26px;padding:17px 0;border-top:1px solid var(--subtle);color:var(--muted);font-size:.86rem;line-height:1.5}
+.about summary{font-weight:650;color:var(--ink);cursor:pointer}
+.about p{margin-top:10px}
+footer{border-top:1px solid var(--subtle);color:var(--muted);font-size:.8rem;padding:17px 0 30px}
+.footer-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+dialog{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:24px;width:min(460px,calc(100% - 32px));box-shadow:0 12px 50px #0005}
+dialog::backdrop{background:#172536a0}
+dialog h2{font-size:1.7rem;margin-bottom:10px}
+dialog p{color:var(--muted);font-size:.95rem}
+dialog .actions{justify-content:flex-end}
+[hidden]{display:none!important}
+noscript{display:block;margin:20px auto;color:var(--ink);padding:20px;max-width:900px;background:var(--surface);border:2px solid var(--copper);border-radius:12px}
+@media(max-width:720px){
+  .wrap{width:calc(100% - 32px)}
+  .hero{padding:32px 0 32px}
+  .hero-inner{grid-template-columns:1fr 108px;gap:12px}
+  .emblem{width:104px;height:104px;align-self:start;margin-top:8px}
+  .hero h1{font-size:clamp(2.4rem,8vw,3.8rem)}
+  .hero .lead{font-size:.98rem}
+  .hero nav{gap:10px 17px;margin-top:18px}
+  main{padding-top:24px}
+  .panel{padding:19px}
+  .cards,.summary-list{grid-template-columns:1fr}
+  .prompt{min-height:0}
+  .context-fields{grid-template-columns:1fr}
+  .span{grid-column:auto}
+  .section-head{display:block}
+  .legend{gap:7px 17px}
+}
+@media(max-width:390px){
+  .wrap{width:calc(100% - 24px)}
+  .hero-inner{grid-template-columns:1fr}
+  .emblem{display:none}
+  .brand{font-size:.69rem}
+  .theme{font-size:.75rem}
+  .liberty,.panel{padding:15px}
+  .choice span.control{font-size:.84rem;padding:9px 8px;gap:4px}
+  .choice input:checked + .control{padding:8px 7px}
+  .state-help dl{grid-template-columns:1fr;gap:3px}
+  .state-help dd{margin-bottom:6px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{
+  :root{--bg:#fff!important;--surface:#fff!important;--ink:#000!important;--muted:#333!important;--subtle:#bbb!important;--stateColor:#222!important}
+  body{background:white;color:black;font:11pt/1.45 Arial,sans-serif}
+  .topbar,.hero,.mediation,.context,#libertes,.actions,.action-help,.status,.about,.skip,.privacy,footer,dialog{display:none!important}
+  .wrap{width:100%}main{padding:0}.summary-section{margin:0}
+  .summary-section .section-head{margin-bottom:12pt}.summary-section h2{font-size:18pt}
+  .summary-section h2::before{content:"Boussole essentielle — "}
+  .panel{padding:0;box-shadow:none;border:0;border-radius:0}
+  .summary-list{display:block}
+  .summary-entry{break-inside:avoid;border:1px solid #aaa;margin:0 0 8pt;padding:8pt}
+  .summary-note{font-size:9pt}.state-symbol{color:#111!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#situation">Aller à la situation</a>
+<header>
+  <div class="topbar"><div class="wrap topline">
+    <div class="brand">RÉCITS VIVANTS · ZÉPHYR AVENEL</div>
+    <div class="theme"><label for="theme">Palette</label><select id="theme" autocomplete="off">
+      <option value="VM" selected>Minérale</option><option value="VN">Nocturne</option><option value="VB">Monochrome</option>
+    </select></div>
+  </div></div>
+  <div class="hero"><div class="wrap hero-inner">
+    <div>
+      <h1>La boussole essentielle</h1>
+      <p class="lead">Écologie du pouvoir — observer les conditions d’exercice des sept libertés, sans noter les personnes ni chercher un verdict global.</p>
+      <nav aria-label="Navigation dans la boussole"><a href="#situation">Situation</a><a href="#libertes">Sept libertés</a><a href="#recapitulatif">Récapitulatif</a></nav>
+    </div>
+    <svg class="emblem" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+      <circle cx="120" cy="120" r="104" stroke-dasharray="2 7"/>
+      <circle cx="120" cy="120" r="57" stroke-dasharray="1 9" opacity=".6"/>
+      <circle cx="120" cy="43" r="23"/><circle cx="180.2" cy="72" r="23"/><circle cx="195.1" cy="137.1" r="23"/>
+      <circle cx="153.4" cy="189.4" r="23"/><circle cx="86.6" cy="189.4" r="23"/><circle cx="44.9" cy="137.1" r="23"/><circle cx="59.8" cy="72" r="23"/>
+      <circle class="orb" cx="120" cy="43" r="3"/><circle class="orb" cx="180.2" cy="72" r="3"/><circle class="orb" cx="195.1" cy="137.1" r="3"/>
+      <circle class="orb" cx="153.4" cy="189.4" r="3"/><circle class="orb" cx="86.6" cy="189.4" r="3"/><circle class="orb" cx="44.9" cy="137.1" r="3"/><circle class="orb" cx="59.8" cy="72" r="3"/>
+    </svg>
+  </div></div>
+</header>
+<noscript>Cette boussole nécessite JavaScript, exécuté localement dans le navigateur. Les sept libertés sont : être protégé, penser, dire, refuser, agir, coexister, advenir. Aucun contenu n’est transmis à un service distant.</noscript>
+<main class="wrap">
+  <section class="mediation" aria-labelledby="titre-mediation">
+    <h2 id="titre-mediation">Pourquoi une boussole ?</h2>
+    <p>Dans une relation, un collectif ou une institution, le pouvoir se manifeste aussi dans ce qu’il rend possible, ou dans ce qu’il empêche. La boussole invite à déplacer notre regard : plutôt que de juger les personnes, observer les conditions qui permettent à chacun d’exercer ses libertés.</p>
+    <p>Choisis une situation qui fait sens pour toi. Explore librement une ou plusieurs des sept libertés, à partir de ce que tu observes. Tu peux laisser des questions ouvertes, revenir sur tes impressions ou interrompre l’exploration à tout moment. Il ne s’agit pas de trouver un verdict, mais de mieux discerner les conditions d’un pouvoir habitable.</p>
+  </section>
+  <section class="context" id="situation" aria-labelledby="titre-situation">
+    <div class="section-head"><div><h2 id="titre-situation">Situer l’observation</h2><p>Un périmètre ou une date aide à relire l’observation plus tard. Rien n’est obligatoire.</p></div></div>
+    <div class="panel context-fields">
+      <div class="field"><label for="perimetre">Situation ou périmètre <span class="optional">(facultatif)</span></label>
+        <input id="perimetre" type="text" maxlength="160" autocomplete="off" placeholder="Une décision, une relation, un espace…"></div>
+      <div class="field"><label for="date">Date <span class="optional">(facultative)</span></label><input id="date" type="date" autocomplete="off"></div>
+      <div class="field span"><label for="contexte">Éléments de contexte <span class="optional">(facultatifs)</span></label>
+        <textarea id="contexte" rows="3" maxlength="4000" autocomplete="off" placeholder="Ce qui est observé, ce qui reste incertain, les conditions particulières…"></textarea></div>
+      <p class="privacy span"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Sans compte, sans envoi et sans sauvegarde automatique par l’application. Évite les noms et détails sensibles ; les fichiers exportés pourront contenir tes notes.</span></p>
+    </div>
+  </section>
+  <section id="libertes" aria-labelledby="titre-libertes">
+    <div class="section-head"><div><h2 id="titre-libertes">Les sept libertés</h2>
+      <p>Choisis un état pour la liberté que tu souhaites examiner. Laisser une question ouverte est toujours possible.</p></div></div>
+    <ul class="legend" aria-label="Légende des états">
+      <li><span class="state-symbol" data-state="non-examine" aria-hidden="true">○</span>Non examiné</li>
+      <li><span class="state-symbol" data-state="entrave" aria-hidden="true">×</span>Entravé</li>
+      <li><span class="state-symbol" data-state="contraste" aria-hidden="true">◐</span>Contrasté</li>
+      <li><span class="state-symbol" data-state="preserve" aria-hidden="true">✓</span>Préservé</li>
+    </ul>
+    <details class="state-help"><summary>Comment distinguer les quatre états ?</summary>
+      <dl>
+        <dt>Non examiné</dt><dd>Il manque des éléments, ou la question n’est pas abordée.</dd>
+        <dt>Entravé</dt><dd>Des conditions d’exercice sont observées comme empêchées.</dd>
+        <dt>Contrasté</dt><dd>Des éléments coexistants, une incertitude ou une situation hétérogène.</dd>
+        <dt>Préservé</dt><dd>Des conditions d’exercice sont observées comme disponibles, à un moment donné.</dd>
+      </dl>
+      <p>« Non examiné » n’est ni « Entravé » ni « Préservé ». Ces états ne sont pas des degrés de réussite et ne s’agrègent pas.</p>
+    </details>
+    <div class="cards" id="cards"></div>
+  </section>
+  <section class="summary-section" id="recapitulatif" aria-labelledby="titre-recap">
+    <div class="section-head"><div><h2 id="titre-recap">Récapitulatif de la situation</h2><p>Une trace descriptive, révisable, sans moyenne ni conclusion automatique.</p></div></div>
+    <div class="panel">
+      <div class="summary-meta" id="summary-meta"></div>
+      <ul class="summary-list" id="summary-list" aria-label="Récapitulatif des libertés"></ul>
+      <p class="summary-note">Ce relevé porte sur des conditions situées, non sur la valeur d’une personne. Il ne rend pas de diagnostic, n’atteste pas une garantie durable et ne valide pas scientifiquement le pouvoir habitable.</p>
+    </div>
+    <div class="actions">
+      <button type="button" class="primary" id="export-text">Exporter le relevé (.txt)</button>
+      <button type="button" id="export-json">Exporter les données (.json)</button>
+      <button type="button" id="import-json">Ouvrir un relevé (.json)</button>
+      <button type="button" id="print">Imprimer le relevé</button>
+      <button type="button" class="danger" id="reset">Effacer les saisies</button>
+      <input type="file" id="import-file" accept=".json,application/json" hidden aria-label="Choisir le fichier JSON">
+    </div>
+    <p class="action-help">Les exports sont créés sur cet appareil à ta demande. Le JSON permet de retrouver et modifier un relevé ; le texte est destiné à la relecture. Aucune saisie n’est conservée automatiquement : exporte avant de quitter si tu veux la garder.</p>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <details class="about"><summary>À propos de la boussole</summary>
+      <p>La boussole s’inscrit dans l’Écologie du pouvoir, une exploration de Zéphyr Avenel au sein de Récits Vivants. Un pouvoir est habitable dans la mesure où son exercice préserve et développe les conditions effectives permettant aux êtres concernés de penser, de contester, d’agir et d’advenir sans être soumis à une volonté arbitraire.</p>
+      <p>Les questions sont des invitations à l’observation, non un questionnaire validé. Advenir inclut le droit de se retirer, de se reposer et de suspendre son action. L’autonomie peut être soutenue ; elle ne conditionne jamais la protection. Les états sont indépendants, non ordonnés et révisables.</p>
+      <p>Cette boussole fonctionne localement, sans compte, sans transmission ni stockage automatique par l’application. Les fichiers exportés ne sont pas chiffrés : veille à les conserver dans un espace approprié.</p>
+    </details>
+  </section>
+</main>
+<footer><div class="wrap footer-row"><span>Récits Vivants — là où le sens respire encore.</span><span>Zéphyr Avenel · Écologie du pouvoir</span></div></footer>
+<dialog id="confirmation" aria-labelledby="confirmation-title" aria-describedby="confirmation-message">
+  <h2 id="confirmation-title">Confirmer</h2><p id="confirmation-message"></p>
+  <div class="actions"><button type="button" id="cancel-confirm">Annuler</button><button type="button" class="primary" id="accept-confirm">Confirmer</button></div>
+</dialog>
+<script>
+"use strict";
+(() => {
+  const FREEDOMS = Object.freeze([
+    {id:"L01",label:"Être protégé",symbol:"Le Refuge",color:"--accent",question:"Les protections et les recours restent-ils accessibles, même si l’autonomie est entravée ?",icon:'<path d="M-25 16V-3Q0-38 25-3V16M-30 16H30M-10 16V-1Q0-13 10-1V16"/>'},
+    {id:"L02",label:"Penser",symbol:"La Boussole",color:"--accent2",question:"Peut-on accéder aux informations, s’interroger et former un jugement propre ?",icon:'<circle r="23"/><path d="M-9 10L0-16 9 10 0 5Z"/><path d="M0-29V-24M29 0H24M0 29V24M-29 0H-24"/>'},
+    {id:"L03",label:"Dire",symbol:"L’Écho",color:"--sage",question:"Peut-on exprimer un désaccord ou une observation sans crainte de représailles ?",icon:'<path d="M-26 7Q-12 7-5-7T13-7M-22 17Q-5 17 4 3T26 3M-13-3Q-6-3 0-14"/><circle cx="-24" cy="-6" r="2"/>'},
+    {id:"L04",label:"Refuser",symbol:"Le Seuil",color:"--copper",question:"Le refus, la mise à distance ou la demande d’une alternative sont-ils praticables ?",icon:'<path d="M-23 23V-23H23V23M-23 23H-6M6 23H23M-6-23V23"/><path d="M0 5L8 0 0-5"/>'},
+    {id:"L05",label:"Agir",symbol:"Les Chemins possibles",color:"--violet",question:"Quelles marges de décision et d’action sont réellement disponibles, avec aide si nécessaire ?",icon:'<path d="M0 25V5M0 5Q-4-10-24-20M0 5Q5-10 24-20M0 5V-24M-24-20L-20-10M24-20L20-10"/>'},
+    {id:"L06",label:"Coexister",symbol:"La Constellation",color:"--turq",question:"Les singularités et les capacités d’agir de chacun peuvent-elles coexister sans domination ?",icon:'<circle cx="-21" cy="12" r="5"/><circle cx="21" cy="12" r="5"/><circle cy="-22" r="5"/><path d="M-17 8L-3-18M3-18L17 8M-16 12H16"/>'},
+    {id:"L07",label:"Advenir",symbol:"L’Horizon",color:"--accent",question:"Peut-on évoluer librement, mais aussi se retirer, se reposer ou suspendre son action ?",icon:'<path d="M-29 13H29M-20 13A20 20 0 0 1 20 13M0-10V-27M-17-8L-24-15M17-8L24-15"/>'}
+  ]);
+  const STATES=Object.freeze({
+    "non-examine":{label:"Non examiné",mark:"○"},
+    "entrave":{label:"Entravé",mark:"×"},
+    "contraste":{label:"Contrasté",mark:"◐"},
+    "preserve":{label:"Préservé",mark:"✓"}
+  });
+  const SCHEMA="recits-vivants.boussole-pouvoir";
+  const schemaVersion="1";
+  const $=id=>document.getElementById(id);
+  const el=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!==undefined)a.textContent=text;return a;};
+  const cards=$("cards");
+  const controls=new Map();
+  function addField(parent, id, label, placeholder){
+    const wrapper=el("div","field");const lab=el("label",null,label);lab.htmlFor=id;
+    const ta=el("textarea");ta.id=id;ta.rows=2;ta.maxLength=4000;ta.placeholder=placeholder;ta.autocomplete="off";
+    wrapper.append(lab,ta);parent.append(wrapper);ta.addEventListener("input",refresh);return ta;
+  }
+  for(const f of FREEDOMS){
+    const article=el("article","liberty");article.id="liberty-"+f.id;
+    article.style.setProperty("--freedom","var("+f.color+")");
+    article.setAttribute("aria-labelledby","title-"+f.id);
+    const head=el("div","card-head");const glyph=el("div","glyph-box");
+    // All SVG markup comes only from the fixed original glyph inventory above.
+    glyph.innerHTML='<svg viewBox="-34 -34 68 68" aria-hidden="true" focusable="false">'+f.icon+'</svg>';
+    const heading=el("div","card-title");const h=el("h3",null,f.label);h.id="title-"+f.id;
+    heading.append(h,el("p","symbol-name",f.symbol));
+    head.append(glyph,heading);article.append(head);
+    const prompt=el("p","prompt",f.question);prompt.id="question-"+f.id;article.append(prompt);
+    const field=el("fieldset");field.setAttribute("aria-describedby",prompt.id);
+    const legend=el("legend",null,"État dans cette situation — "+f.label);
+    field.append(legend);const choices=el("div","choices");
+    const radios=new Map();
+    for(const [key,s] of Object.entries(STATES)){
+      const lab=el("label","choice");lab.dataset.state=key;
+      const radio=el("input");radio.type="radio";radio.name="etat-"+f.id;radio.value=key;radio.autocomplete="off";
+      radio.id=f.id+"-"+key;radio.checked=key==="non-examine";lab.htmlFor=radio.id;
+      const box=el("span","control");const mark=el("span","state-symbol",s.mark);mark.setAttribute("aria-hidden","true");box.append(mark,el("span",null,s.label));
+      lab.append(radio,box);choices.append(lab);radios.set(key,radio);
+      radio.addEventListener("change",()=>{refresh();});
+    }
+    field.append(choices);article.append(field);
+    const details=el("details","notes");details.append(el("summary",null,"Faits et réserves (facultatifs)"));
+    const fact=addField(details,"fait-"+f.id,"Fait ou indice observé","Un élément concret, situé, sans jugement sur la personne…");
+    const reserve=addField(details,"reserve-"+f.id,"Réserve ou incertitude","Ce qui manque, reste ambigu ou pourrait changer…");
+    article.append(details);cards.append(article);
+    controls.set(f.id,{radios,fact,reserve,details});
+  }
+  function context(){
+    return {perimetre:$("perimetre").value,date:$("date").value,contexte:$("contexte").value};
+  }
+  function getData(){
+    const libertes={};
+    for(const f of FREEDOMS){
+      const c=controls.get(f.id);let etat="non-examine";
+      for(const [key,radio] of c.radios)if(radio.checked)etat=key;
+      libertes[f.id]={etat,fait:c.fact.value,reserve:c.reserve.value};
+    }
+    return {schema:SCHEMA,version:schemaVersion,situation:context(),libertes};
+  }
+  function pair(dl,title,value){
+    dl.append(el("dt",null,title),el("dd",null,value));
+  }
+  function refresh(){
+    const data=getData();const meta=$("summary-meta");const dl=el("dl");
+    pair(dl,"Situation ou périmètre",data.situation.perimetre||"Non renseigné");
+    pair(dl,"Date",data.situation.date||"Non renseignée");
+    if(data.situation.contexte)pair(dl,"Contexte",data.situation.contexte);
+    meta.replaceChildren(dl);
+    const summary=$("summary-list");const frag=document.createDocumentFragment();
+    for(const f of FREEDOMS){
+      const dataF=data.libertes[f.id],info=STATES[dataF.etat];const li=el("li","summary-entry");
+      li.id="resume-"+f.id;
+      const heading=el("h3"),link=el("a",null,f.label);link.href="#liberty-"+f.id;heading.append(link);li.append(heading);
+      const state=el("div","summary-state");state.dataset.state=dataF.etat;
+      const mark=el("span","state-symbol",info.mark);mark.setAttribute("aria-hidden","true");
+      state.append(mark,el("span","summary-label",info.label));li.append(state);
+      if(dataF.fait||dataF.reserve){
+        const notes=el("dl");
+        if(dataF.fait)pair(notes,"Fait ou indice",dataF.fait);
+        if(dataF.reserve)pair(notes,"Réserve ou incertitude",dataF.reserve);
+        li.append(notes);
+      }
+      frag.append(li);
+    }
+    summary.replaceChildren(frag);
+  }
+  for(const id of ["perimetre","date","contexte"])$(id).addEventListener("input",refresh);
+  $("date").addEventListener("change",refresh);
+  function setStatus(s){$("status").textContent=s;}
+  function emptyData(){
+    const libertes={};
+    for(const f of FREEDOMS)libertes[f.id]={etat:"non-examine",fait:"",reserve:""};
+    return {schema:SCHEMA,version:schemaVersion,situation:{perimetre:"",date:"",contexte:""},libertes};
+  }
+  function applyData(data){
+    $("perimetre").value=data.situation.perimetre;$("date").value=data.situation.date;$("contexte").value=data.situation.contexte;
+    for(const f of FREEDOMS){
+      const values=data.libertes[f.id],c=controls.get(f.id);
+      c.radios.get(values.etat).checked=true;c.fact.value=values.fait;c.reserve.value=values.reserve;
+      c.details.open=Boolean(values.fait||values.reserve);
+    }
+    refresh();
+  }
+  function validateData(raw){
+    const isRecord=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
+    const txt=(x,max)=>typeof x==="string"&&x.length<=max;
+    if(!isRecord(raw)||raw.schema!==SCHEMA||raw.version!==schemaVersion||!isRecord(raw.situation)||!isRecord(raw.libertes))throw new Error("Format de relevé incompatible.");
+    const s=raw.situation;
+    if(!txt(s.perimetre,160)||!txt(s.contexte,4000)||!txt(s.date,10))throw new Error("Les champs de contexte ne sont pas valides.");
+    if(s.date){
+      const probe=document.createElement("input");probe.type="date";probe.value=s.date;
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(s.date)||probe.value!==s.date)throw new Error("La date du relevé n’est pas valide.");
+    }
+    const ids=Object.keys(raw.libertes);
+    if(ids.length!==FREEDOMS.length||FREEDOMS.some(f=>!Object.prototype.hasOwnProperty.call(raw.libertes,f.id)))throw new Error("Le relevé doit contenir exactement les sept libertés.");
+    const data=emptyData();data.situation={perimetre:s.perimetre,date:s.date,contexte:s.contexte};
+    for(const f of FREEDOMS){
+      const a=raw.libertes[f.id];
+      if(!isRecord(a)||typeof a.etat!=="string"||!Object.prototype.hasOwnProperty.call(STATES,a.etat)||!txt(a.fait,4000)||!txt(a.reserve,4000))throw new Error("État ou notes invalides pour la liberté « "+f.label+" ».");
+      data.libertes[f.id]={etat:a.etat,fait:a.fait,reserve:a.reserve};
+    }
+    return data;
+  }
+  let pendingAction=null;let confirmOrigin=null;
+  function confirmation(title,message,action){
+    const d=$("confirmation");
+    if(typeof d.showModal!=="function"){if(window.confirm(message))action();return;}
+    pendingAction=action;confirmOrigin=document.activeElement;
+    $("confirmation-title").textContent=title;$("confirmation-message").textContent=message;
+    d.showModal();$("cancel-confirm").focus();
+  }
+  $("cancel-confirm").addEventListener("click",()=>{$("confirmation").close();});
+  $("accept-confirm").addEventListener("click",()=>{
+    const action=pendingAction;pendingAction=null;$("confirmation").close();if(action)action();
+  });
+  $("confirmation").addEventListener("close",()=>{pendingAction=null;if(confirmOrigin&&confirmOrigin.isConnected)confirmOrigin.focus();confirmOrigin=null;});
+  function download(name,content,type){
+    const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);
+    const a=el("a");a.href=url;a.download=name;a.hidden=true;document.body.append(a);a.click();a.remove();
+    window.setTimeout(()=>URL.revokeObjectURL(url),2000);
+    setStatus("Export demandé au navigateur. Vérifie ton dossier de téléchargements.");
+  }
+  function humanText(data){
+    const s=data.situation;
+    const lines=["RÉCITS VIVANTS — ÉCOLOGIE DU POUVOIR","La boussole essentielle","Relevé qualitatif, situé, sans score","", "Situation : "+(s.perimetre||"Non renseigné"),"Date : "+(s.date||"Non renseignée"),"Contexte : "+(s.contexte||"Non renseigné"),""];
+    for(const f of FREEDOMS){
+      const a=data.libertes[f.id];
+      lines.push(f.label+" — "+f.symbol,"État : "+STATES[a.etat].label,"Fait ou indice : "+(a.fait||"Non renseigné"),"Réserve : "+(a.reserve||"Non renseignée"),"");
+    }
+    lines.push("Ce relevé est une proposition qualitative contextualisée et révisable, non un diagnostic, une mesure psychométrique ou une garantie durable. Aucun score global.");
+    return lines.join("\n");
+  }
+  function fileName(extension){
+    const date=new Date(),y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");
+    return "Boussole_Releve_"+y+"-"+m+"-"+d+"."+extension;
+  }
+  $("export-text").addEventListener("click",()=>download(fileName("txt"),humanText(getData()),"text/plain;charset=utf-8"));
+  $("export-json").addEventListener("click",()=>download(fileName("json"),JSON.stringify(getData(),null,2)+"\n","application/json;charset=utf-8"));
+  $("import-json").addEventListener("click",()=>$("import-file").click());
+  $("import-file").addEventListener("change",async()=>{
+    const input=$("import-file"),file=input.files&&input.files[0];input.value="";if(!file)return;
+    try{
+      if(file.size>500000)throw new Error("Le fichier dépasse la limite de taille d’un relevé.");
+      const imported=validateData(JSON.parse(await file.text()));
+      confirmation("Ouvrir ce relevé ?","Les données affichées seront remplacées par celles du fichier choisi. Tu peux annuler et exporter le relevé actuel avant de recommencer.",()=>{
+        applyData(imported);setStatus("Relevé ouvert localement. Les états et notes restent révisables.");
+      });
+    }catch(error){setStatus("Import impossible. "+(error instanceof SyntaxError?"Le fichier n’est pas un JSON valide.":error.message));}
+  });
+  $("reset").addEventListener("click",()=>{
+    confirmation("Effacer les saisies ?","La situation, les notes et les états seront effacés de cette page. Les fichiers déjà exportés ne seront pas supprimés.",()=>{
+      applyData(emptyData());setStatus("Saisies effacées. Les sept libertés sont à nouveau non examinées.");
+    });
+  });
+  $("print").addEventListener("click",()=>{refresh();window.print();});
+  $("theme").addEventListener("change",()=>{
+    if(["VM","VN","VB"].includes($("theme").value))document.documentElement.dataset.theme=$("theme").value;
+  });
+  // An intentional fresh session; no localStorage, cookies, automatic save or network.
+  $("theme").value="VM";document.documentElement.dataset.theme="VM";applyData(emptyData());
+})();
+</script>
+</body>
+</html>
